@@ -1,0 +1,82 @@
+﻿<Window x:Class="HW3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HW3"
+        mc:Ignorable="d"
+        Title="Магазин Электроники" Height="600" Width="800">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Label Content="Поиск:" VerticalAlignment="Center"/>
+            <TextBox Name="TextBoxSearchString" Width="200" Margin="5,0,15,0" Padding="2" TextChanged="TextBoxSearchString_TextChanged"/>
+
+            <Label Content="Категория:" VerticalAlignment="Center"/>
+            <ComboBox Name="ComboBoxCategoriesFilter" Width="150" Margin="5,0,0,0" SelectionChanged="ComboBoxCategoriesFilter_SelectionChanged" Padding="2"/>
+        </StackPanel>
+
+        <ListBox Name="ListBoxProducts" Grid.Row="1" Margin="0,0,0,10" SelectionChanged="ListBoxProducts_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold" Width="150"/>
+                        <TextBlock Text="{Binding Description}" Width="250"/>
+                        <TextBlock Text="{Binding Price, StringFormat={}{0:C}}" Width="100" HorizontalAlignment="Right" Margin="0,0,20,0"/>
+                        <TextBlock Text="{Binding Category}" Width="100" Foreground="Gray"/>
+                        <Button Content="Удалить" Click="ButtonDelete_Click" CommandParameter="{Binding}" Background="LightCoral" Padding="5,0"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+            <StackPanel Orientation="Vertical" Width="150" Margin="0,0,10,0">
+                <Label Content="Название:"/>
+                <TextBox Name="TextBoxNameProduct" Padding="2"/>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Width="200" Margin="0,0,10,0">
+                <Label Content="Описание:"/>
+                <TextBox Name="TextBoxDescriptionProduct" Padding="2"/>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Width="100" Margin="0,0,10,0">
+                <Label Content="Цена:"/>
+                <TextBox Name="TextBoxPriceProduct" Padding="2"/>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Width="150" Margin="0,0,10,0">
+                <Label Content="Категория:"/>
+                <ComboBox Name="ComboBoxCategoriesAdd" Padding="2"/>
+            </StackPanel>
+            <Button Content="Добавить" Click="ButtonAddProduct_Click" Width="100" Height="30" VerticalAlignment="Bottom" Background="LightGreen" Margin="0,0,0,2"/>
+        </StackPanel>
+
+        <StackPanel Name="UpdatingForm" Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0" Visibility="Hidden" Background="LightYellow">
+            <StackPanel Orientation="Vertical" Width="150" Margin="0,0,10,0">
+                <Label Content="Название:"/>
+                <TextBox Name="TextBoxUpdateNameProduct" Padding="2"/>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Width="200" Margin="0,0,10,0">
+                <Label Content="Описание:"/>
+                <TextBox Name="TextBoxUpdateDescriptionProduct" Padding="2"/>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Width="100" Margin="0,0,10,0">
+                <Label Content="Цена:"/>
+                <TextBox Name="TextBoxUpdatePriceProduct" Padding="2"/>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Width="150" Margin="0,0,10,0">
+                <Label Content="Категория:"/>
+                <ComboBox Name="ComboBoxCategoriesUpdate" Padding="2"/>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" VerticalAlignment="Bottom">
+                <Button Content="Сохранить" Click="ButtonUpdateProduct_Click" Width="100" Height="30" Background="LightBlue" Margin="0,0,0,5"/>
+                <Button Content="Отмена" Click="ButtonHiddenUpdateProduct_Click" Width="100" Height="30" Background="LightGray"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
